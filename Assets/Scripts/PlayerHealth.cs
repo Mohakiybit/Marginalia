@@ -1,7 +1,7 @@
 using UnityEngine;
 
 /// <summary>
-/// Two hits and you are sent back to the last reading lamp (GDD).
+/// You can take 2 hits; the 3rd sends you back to the last reading lamp (GDD).
 /// Listens to CuratorAI.OnHitPlayer. Also shows a red flash and a
 /// "You fainted" screen. Put on the Player object.
 /// Without a lamp, you respawn where the scene started.
@@ -9,11 +9,12 @@ using UnityEngine;
 [RequireComponent(typeof(CharacterController))]
 public class PlayerHealth : MonoBehaviour
 {
-    [SerializeField] int maxHits = 2;
+    [SerializeField] int maxHits = 3; // GDD: you can take 2 hits, the 3rd sends you back
     [Tooltip("Seconds of safety after being hit, so one chase can't double-hit instantly.")]
     [SerializeField] float invulnerableSeconds = 1.5f;
     [SerializeField] float deathScreenSeconds = 2.5f;
 
+    public int MaxHits => maxHits;
     public int HitsTaken { get; private set; }
     public int HitsLeft => maxHits - HitsTaken;
     public bool IsDead { get; private set; }
@@ -24,6 +25,7 @@ public class PlayerHealth : MonoBehaviour
     float invulnTimer;
     float deathTimer;
     float hurtAlpha;
+    bool hasLampCheckpoint;
 
     void Awake()
     {
@@ -32,7 +34,7 @@ public class PlayerHealth : MonoBehaviour
         checkpointRot = transform.rotation;
     }
 
-    void OnEnable() { CuratorAI.OnHitPlayer += TakeHit; }
+    void OnEnable()  { CuratorAI.OnHitPlayer += TakeHit; }
     void OnDisable() { CuratorAI.OnHitPlayer -= TakeHit; }
 
     /// <summary>Called by ReadingLamp when the player lights it.</summary>
@@ -40,6 +42,7 @@ public class PlayerHealth : MonoBehaviour
     {
         checkpointPos = pos;
         checkpointRot = rot;
+        hasLampCheckpoint = true;
         HitsTaken = 0; // lighting a lamp heals you
     }
 
@@ -77,9 +80,24 @@ public class PlayerHealth : MonoBehaviour
 
     void Respawn()
     {
+        Vector3 pos = checkpointPos;
+        Quaternion rot = checkpointRot;
+
+        // No lamp lit yet: wake up in the nearest safe room (found with BFS on the room graph).
+        if (!hasLampCheckpoint && RoomGraph.Instance != null)
+        {
+            RoomNode here = RoomGraph.Instance.RoomAt(transform.position);
+            RoomNode safe = RoomGraph.Instance.NearestSafeRoom(here, out _);
+            if (safe != null)
+            {
+                pos = safe.RespawnPosition;
+                rot = safe.RespawnRotation;
+            }
+        }
+
         // CharacterController must be off or it fights the teleport.
         controller.enabled = false;
-        transform.SetPositionAndRotation(checkpointPos, checkpointRot);
+        transform.SetPositionAndRotation(pos, rot);
         controller.enabled = true;
 
         HitsTaken = 0;
@@ -116,7 +134,6 @@ public class PlayerHealth : MonoBehaviour
             GUI.Label(new Rect(0, 0, Screen.width, Screen.height), "You fainted...\nreturning to the last reading lamp", style);
         }
 
-        GUI.color = Color.white;
-        GUI.Label(new Rect(12, Screen.height - 54, 300, 20), $"Hits left: {HitsLeft}");
+        GUI.color = Color.white; // health itself is shown as scratches by GameHUD
     }
 }

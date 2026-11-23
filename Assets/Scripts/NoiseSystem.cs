@@ -7,12 +7,12 @@ using UnityEngine;
 /// </summary>
 public static class NoiseLevels
 {
-    public const float Silent = 0f;
+    public const float Silent     = 0f;
     public const float CrouchWalk = 1f;
-    public const float Walk = 3f;
-    public const float OpenDoor = 5f;
-    public const float Puzzle = 6f;
-    public const float Sprint = 8f;
+    public const float Walk       = 3f;
+    public const float OpenDoor   = 5f;
+    public const float Puzzle     = 6f;
+    public const float Sprint     = 8f;
     public const float TuningFork = 10f;
 }
 

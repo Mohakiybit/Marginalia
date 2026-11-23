@@ -54,7 +54,17 @@ public class PlayerMovement : MonoBehaviour
 
     void Update()
     {
-        if (PlayerHealth.Frozen) return;
+        // Frozen = fainted. Panels open / paused / won = standing still and silent.
+        bool locked = PlayerHealth.Frozen || UIFocus.Active || PauseMenu.Paused || GameManager.Won;
+        if (locked)
+        {
+            horizontalVelocity = Vector3.zero;
+            if (controller.isGrounded) verticalVelocity = -2f;
+            State = IsCrouching ? MoveState.Crouching : MoveState.Idle;
+            CurrentNoise = NoiseLevels.Silent;
+            noiseTimer = 0f;
+            return;
+        }
 
         Vector2 input = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"));
         input = Vector2.ClampMagnitude(input, 1f);

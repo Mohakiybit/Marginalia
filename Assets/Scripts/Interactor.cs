@@ -37,6 +37,13 @@ public class Interactor : MonoBehaviour
     {
         if (messageTimer > 0f) messageTimer -= Time.deltaTime;
 
+        if (UIFocus.Active || PauseMenu.Paused || PlayerHealth.Frozen || GameManager.Won)
+        {
+            current = null;
+            CurrentPrompt = "";
+            return;
+        }
+
         // While reading, Q or E closes the panel
         if (IsInspecting)
         {

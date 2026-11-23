@@ -34,7 +34,7 @@ public class PlayerDebugOverlay : MonoBehaviour
         lastPos = transform.position;
     }
 
-    void OnEnable() { NoiseSystem.OnNoise += HandleNoise; }
+    void OnEnable()  { NoiseSystem.OnNoise += HandleNoise; }
     void OnDisable() { NoiseSystem.OnNoise -= HandleNoise; }
 
     void HandleNoise(NoiseEvent e)

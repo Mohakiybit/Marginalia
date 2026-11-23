@@ -3,6 +3,7 @@ using UnityEngine;
 /// <summary>
 /// First-person mouse look. Put on the camera (or camera root).
 /// Yaw rotates the player body, pitch rotates only the camera.
+/// Esc is handled by PauseMenu, which frees the cursor while paused.
 /// </summary>
 public class MouseLook : MonoBehaviour
 {
@@ -20,8 +21,9 @@ public class MouseLook : MonoBehaviour
 
     void Update()
     {
-        // Esc toggles cursor so the pause menu can work later
-        if (Input.GetKeyDown(KeyCode.Escape)) LockCursor(false);
+        if (PauseMenu.Paused || UIFocus.Active || GameManager.Won) return;
+
+        // Clicked back into the window after alt-tabbing, so grab the mouse again.
         if (Cursor.lockState != CursorLockMode.Locked)
         {
             if (Input.GetMouseButtonDown(0)) LockCursor(true);
@@ -30,8 +32,8 @@ public class MouseLook : MonoBehaviour
 
         if (PlayerHealth.Frozen || Interactor.IsInspecting) return;
 
-        float mx = Input.GetAxis("Mouse X") * sensitivity;
-        float my = Input.GetAxis("Mouse Y") * sensitivity;
+        float mx = Input.GetAxis("Mouse X") * sensitivity * OptionsPanel.SensitivityMultiplier;
+        float my = Input.GetAxis("Mouse Y") * sensitivity * OptionsPanel.SensitivityMultiplier;
 
         pitch = Mathf.Clamp(pitch - my, minPitch, maxPitch);
         transform.localRotation = Quaternion.Euler(pitch, 0f, 0f);

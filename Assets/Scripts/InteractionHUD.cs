@@ -21,10 +21,10 @@ public class InteractionHUD : MonoBehaviour
 
     void BuildStyles()
     {
-        text = new GUIStyle(GUI.skin.label) { fontSize = 15, normal = { textColor = Color.white } };
+        text = new GUIStyle(GUI.skin.label) { font = UIStyle.Font, fontSize = 15, normal = { textColor = Color.white } };
         centered = new GUIStyle(text) { alignment = TextAnchor.MiddleCenter };
-        title = new GUIStyle(text) { fontSize = 22, fontStyle = FontStyle.Bold, alignment = TextAnchor.MiddleCenter };
-        body = new GUIStyle(text) { fontSize = 17, wordWrap = true, alignment = TextAnchor.UpperLeft };
+        title = new GUIStyle(text) { font = UIStyle.Font, fontSize = 22, fontStyle = FontStyle.Bold, alignment = TextAnchor.MiddleCenter };
+        body = new GUIStyle(text) { font = UIStyle.Font, fontSize = 17, wordWrap = true, alignment = TextAnchor.UpperLeft };
     }
 
     void OnGUI()
@@ -51,7 +51,7 @@ public class InteractionHUD : MonoBehaviour
         if (interactor.HasMessage)
             GUI.Label(new Rect(cx - 250, cy + 60, 500, 28), interactor.Message, centered);
 
-        DrawInventory();
+        // The inventory is now drawn by GameHUD (weapon slot, bottom right).
     }
 
     void DrawInventory()
@@ -86,9 +86,7 @@ public class InteractionHUD : MonoBehaviour
     void DrawInspectPanel(float cx, float cy)
     {
         Rect panel = new Rect(cx - 280, cy - 180, 560, 360);
-        GUI.color = new Color(0.05f, 0.05f, 0.08f, 0.92f);
-        GUI.DrawTexture(panel, Texture2D.whiteTexture);
-        GUI.color = Color.white;
+        UIStyle.Panel(panel);
 
         GUI.Label(new Rect(panel.x + 20, panel.y + 15, panel.width - 40, 36), interactor.InspectTitle, title);
         GUI.Label(new Rect(panel.x + 25, panel.y + 65, panel.width - 50, panel.height - 110), interactor.InspectBody, body);

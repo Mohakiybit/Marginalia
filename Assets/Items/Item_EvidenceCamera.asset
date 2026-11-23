@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9d67f393b270e049867bf6c5cb9d5ef, type: 3}
+  m_Name: Item_EvidenceCamera
+  m_EditorClassIdentifier: Assembly-CSharp::ItemData
+  itemId: camera
+  displayName: Evidence Camera
+  icon: {fileID: -1580016255784160884, guid: 0f1758f96f3357043bb80cb8f3924435, type: 3}
+  rawDescription: A heavy old camera. The flash bulb is empty and the shutter sticks.
+  clueText: Three frames of film are scattered through the Archive. A darkroom would
+    show what the Curator hides.
+  armedDescription: Loaded and working. Left-click flashes bright light; the Curator
+    is stunned for a few seconds.
+  armedCharges: 3
+  weaponType: 1
+  effectSeconds: 4
+  effectRange: 12
+  coneAngle: 60
+  revealsInk: 0
+  banishes: 0
+  useSound: {fileID: 8300000, guid: d1e39e72c512f6e4eb7e3ed0ecced92e, type: 3}
+  blockSound: {fileID: 0}
+  crackSound: {fileID: 0}

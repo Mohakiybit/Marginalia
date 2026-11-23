@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9d67f393b270e049867bf6c5cb9d5ef, type: 3}
+  m_Name: Item_FocusedBeam
+  m_EditorClassIdentifier: Assembly-CSharp::ItemData
+  itemId: focusedbeam
+  displayName: Focused Beam
+  icon: {fileID: -7262245574874902797, guid: 86eaa89a5833e4d448873bb9be22c64d, type: 3}
+  rawDescription: Mirror and lantern, bound together.
+  clueText: The mirror focuses the lantern into a thin white spear of light.
+  armedDescription: Hold left-click on the Curator long enough and he is driven out
+    of the Archive for good.
+  armedCharges: 10
+  weaponType: 5
+  effectSeconds: 0
+  effectRange: 12
+  coneAngle: 30
+  revealsInk: 1
+  banishes: 1
+  useSound: {fileID: 0}
+  blockSound: {fileID: 0}
+  crackSound: {fileID: 0}

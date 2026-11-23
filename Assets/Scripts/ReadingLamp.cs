@@ -14,12 +14,19 @@ public class ReadingLamp : MonoBehaviour, IInteractable
     [SerializeField] float respawnOffset = 1.2f;
 
     bool lit;
+    float baseIntensity = 1f;
 
     public string Prompt => lit ? "Reading lamp (lit)" : "[E] Light the reading lamp";
 
     void Awake()
     {
-        if (lampLight != null) lampLight.enabled = false;
+        if (lampLight != null)
+        {
+            // Unlit lamps glow faintly so you can find them in the dark.
+            baseIntensity = lampLight.intensity;
+            lampLight.enabled = true;
+            lampLight.intensity = baseIntensity * 0.25f;
+        }
     }
 
     public void Interact(Interactor who)
@@ -43,7 +50,7 @@ public class ReadingLamp : MonoBehaviour, IInteractable
 
         health.SetCheckpoint(pos, rot);
         lit = true;
-        if (lampLight != null) lampLight.enabled = true;
+        if (lampLight != null) lampLight.intensity = baseIntensity;
         who.ShowMessage("Checkpoint saved.");
     }
 }
