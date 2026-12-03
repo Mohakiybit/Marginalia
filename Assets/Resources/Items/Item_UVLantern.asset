@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9d67f393b270e049867bf6c5cb9d5ef, type: 3}
+  m_Name: Item_UVLantern
+  m_EditorClassIdentifier: Assembly-CSharp::ItemData
+  itemId: uvlantern
+  displayName: UV Lantern
+  icon: {fileID: 8090557723523545255, guid: d9860d8331ae8fb489db0837e694fee3, type: 3}
+  rawDescription: A lantern with no power. The glass is violet.
+  clueText: It needs two batteries. One is in the Stacks, one in the Basement.
+  armedDescription: Powered. Hold it to read invisible ink in your notes. Hold left-click
+    to burn a beam; the Curator hates it.
+  armedCharges: 12
+  weaponType: 5
+  effectSeconds: 0
+  effectRange: 10
+  coneAngle: 40
+  revealsInk: 1
+  banishes: 0
+  useSound: {fileID: 0}
+  blockSound: {fileID: 0}
+  crackSound: {fileID: 0}

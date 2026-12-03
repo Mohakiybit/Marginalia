@@ -19,6 +19,8 @@ public class Interactor : MonoBehaviour
     public string InspectTitle { get; private set; } = "";
     public string InspectBody { get; private set; } = "";
     public string Message { get; private set; } = "";
+    /// <summary>Name of the first solid thing in front of the camera (hold F3 to see it).</summary>
+    public string LookingAt { get; private set; } = "";
     public bool HasMessage => messageTimer > 0f;
 
     IInteractable current;
@@ -54,11 +56,24 @@ public class Interactor : MonoBehaviour
         // What are we looking at?
         current = null;
         CurrentPrompt = "";
-        if (Physics.Raycast(transform.position, transform.forward, out RaycastHit hit,
-                range, mask, QueryTriggerInteraction.Ignore))
+        LookingAt = "";
+        RaycastHit[] hits = Physics.SphereCastAll(transform.position, 0.12f, transform.forward,
+            range, mask, QueryTriggerInteraction.Ignore);
+        System.Array.Sort(hits, (a, b) => a.distance.CompareTo(b.distance));
+        Transform myRoot = transform.root;
+        foreach (RaycastHit h in hits)
         {
-            current = hit.collider.GetComponentInParent<IInteractable>();
-            if (current != null) CurrentPrompt = current.Prompt;
+            if (h.collider.transform.root == myRoot) continue; // never hit ourselves
+            if (LookingAt == "") LookingAt = h.collider.name;
+            IInteractable found = h.collider.GetComponentInParent<IInteractable>();
+            if (found != null)
+            {
+                current = found;
+                LookingAt = h.collider.name + " (interactable)";
+                CurrentPrompt = current.Prompt;
+                break;
+            }
+            break; // a solid object is in the way
         }
 
         if (current != null && Input.GetKeyDown(KeyCode.E)) current.Interact(this);

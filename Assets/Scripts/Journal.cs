@@ -161,6 +161,9 @@ public class Journal : MonoBehaviour
 
     // ---------- Drawing ----------
 
+    [Tooltip("Multiplies the size of note and journal text. 1 = default (large), 1.3 = larger.")]
+    [SerializeField] float textScale = 1f;
+
     void EnsureStyles()
     {
         if (titleStyle != null) return;
@@ -191,6 +194,13 @@ public class Journal : MonoBehaviour
         if (PauseMenu.Paused || (!reading && !journalOpen)) return;
         EnsureStyles();
 
+        // Everything scales with the screen so notes are easy to read at any resolution.
+        float u = Mathf.Max(0.8f, Screen.height / 1080f) * textScale;
+        titleStyle.fontSize = Mathf.RoundToInt(44f * u);
+        bodyStyle.fontSize = Mathf.RoundToInt(32f * u);
+        smallStyle.fontSize = Mathf.RoundToInt(22f * u);
+        buttonStyle.fontSize = Mathf.RoundToInt(26f * u);
+
         Note note;
         string header;
         string footer;
@@ -214,41 +224,44 @@ public class Journal : MonoBehaviour
         GUI.color = new Color(0f, 0f, 0f, 0.75f);
         GUI.DrawTexture(new Rect(0, 0, Screen.width, Screen.height), Texture2D.whiteTexture);
 
-        float w = Mathf.Min(720f, Screen.width - 40f);
-        float h = Mathf.Min(520f, Screen.height - 40f);
+        float w = Mathf.Min(Screen.width * 0.82f, 1300f * u);
+        float h = Mathf.Min(Screen.height * 0.86f, 900f * u);
         Rect page = new Rect((Screen.width - w) / 2f, (Screen.height - h) / 2f, w, h);
 
         UIStyle.Panel(page);
 
-        GUI.Label(new Rect(page.x + 24, page.y + 12, page.width - 48, 20), header, smallStyle);
+        float pad = 36f * u;
+        GUI.Label(new Rect(page.x + pad, page.y + 14f * u, page.width - pad * 2f, 34f * u), header, smallStyle);
 
+        float footerY = page.yMax - 80f * u;
         if (note == null)
         {
-            GUI.Label(new Rect(page.x + 24, page.y + 60, page.width - 48, 40), "No notes found yet.", titleStyle);
+            GUI.Label(new Rect(page.x + pad, page.y + 90f * u, page.width - pad * 2f, 70f * u), "No notes found yet.", titleStyle);
         }
         else
         {
-            GUI.Label(new Rect(page.x + 24, page.y + 36, page.width - 48, 40), note.title, titleStyle);
+            GUI.Label(new Rect(page.x + pad, page.y + 54f * u, page.width - pad * 2f, 70f * u), note.title, titleStyle);
 
             string text = note.DisplayBody(UVReveal.Active);
-            Rect view = new Rect(page.x + 24, page.y + 84, page.width - 48, page.height - 150);
-            float contentHeight = Mathf.Max(view.height, bodyStyle.CalcHeight(new GUIContent(text), view.width - 20f) + 10f);
-            scroll = GUI.BeginScrollView(view, scroll, new Rect(0, 0, view.width - 20f, contentHeight));
-            GUI.Label(new Rect(0, 0, view.width - 20f, contentHeight), text, bodyStyle);
+            Rect view = new Rect(page.x + pad, page.y + 134f * u, page.width - pad * 2f, footerY - (page.y + 134f * u) - 10f * u);
+            float contentHeight = Mathf.Max(view.height, bodyStyle.CalcHeight(new GUIContent(text), view.width - 30f * u) + 10f);
+            scroll = GUI.BeginScrollView(view, scroll, new Rect(0, 0, view.width - 30f * u, contentHeight));
+            GUI.Label(new Rect(0, 0, view.width - 30f * u, contentHeight), text, bodyStyle);
             GUI.EndScrollView();
         }
 
-        GUI.Label(new Rect(page.x + 24, page.yMax - 56, page.width - 200, 24), footer, smallStyle);
+        float bw = 190f * u, bh = 52f * u, sm = 62f * u;
+        GUI.Label(new Rect(page.x + pad, footerY + 10f * u, page.width - bw - sm * 2f - pad * 2f - 30f * u, 40f * u), footer, smallStyle);
 
         if (reading)
         {
-            if (GUI.Button(new Rect(page.xMax - 150, page.yMax - 56, 126, 32), "Continue", buttonStyle)) AdvanceReading();
+            if (GUI.Button(new Rect(page.xMax - pad - bw, footerY + 6f * u, bw, bh), "Continue", buttonStyle)) AdvanceReading();
         }
         else
         {
-            if (GUI.Button(new Rect(page.xMax - 150, page.yMax - 56, 126, 32), "Close", buttonStyle)) CloseJournal();
-            if (GUI.Button(new Rect(page.xMax - 260, page.yMax - 56, 40, 32), "<", buttonStyle)) Previous();
-            if (GUI.Button(new Rect(page.xMax - 214, page.yMax - 56, 40, 32), ">", buttonStyle)) Next();
+            if (GUI.Button(new Rect(page.xMax - pad - bw, footerY + 6f * u, bw, bh), "Close", buttonStyle)) CloseJournal();
+            if (GUI.Button(new Rect(page.xMax - pad - bw - sm * 2f - 12f * u, footerY + 6f * u, sm, bh), "<", buttonStyle)) Previous();
+            if (GUI.Button(new Rect(page.xMax - pad - bw - sm - 6f * u, footerY + 6f * u, sm, bh), ">", buttonStyle)) Next();
         }
     }
 }

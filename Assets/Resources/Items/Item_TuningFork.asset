@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9d67f393b270e049867bf6c5cb9d5ef, type: 3}
+  m_Name: Item_TuningFork
+  m_EditorClassIdentifier: Assembly-CSharp::ItemData
+  itemId: tuningfork
+  displayName: Tuning Fork
+  icon: {fileID: -3949035502926719886, guid: 099d94391830daa4db09de4414c1a225, type: 3}
+  rawDescription: A dull steel fork. It does not ring when you strike it.
+  clueText: In the Flooded Basement the pitches belong to three coloured doors. Match
+    them in order.
+  armedDescription: 'Tuned. Left-click strikes it where you aim: a loud noise there
+    pulls the Curator away from you.'
+  armedCharges: 3
+  weaponType: 4
+  effectSeconds: 4
+  effectRange: 25
+  coneAngle: 60
+  revealsInk: 0
+  banishes: 0
+  useSound: {fileID: 8300000, guid: 753241a06fc472e46a8aebb8ec22a0d8, type: 3}
+  blockSound: {fileID: 0}
+  crackSound: {fileID: 0}

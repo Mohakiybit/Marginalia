@@ -14,6 +14,9 @@ public abstract class Puzzle : MonoBehaviour, IInteractable
     [SerializeField] protected Door[] unlocks;
     [Tooltip("Progress flag to set. Empty = none.")]
     [SerializeField] protected string setFlag = "";
+    [Tooltip("Counter to raise when solved (for example bellpart). Empty = none.")]
+    [SerializeField] protected string grantCounter = "";
+    [SerializeField] protected int grantAmount = 1;
     [SerializeField] protected AudioClip solvedSound;
     [TextArea(1, 4)] [SerializeField] protected string solvedMessage = "Solved.";
 
@@ -44,6 +47,7 @@ public abstract class Puzzle : MonoBehaviour, IInteractable
         }
 
         GameProgress.SetFlag(setFlag);
+        if (!string.IsNullOrEmpty(grantCounter)) GameProgress.AddCounter(grantCounter, grantAmount);
 
         GameObject source = who != null ? who.transform.root.gameObject : null;
         NoiseSystem.Emit(transform.position, NoiseLevels.Puzzle, source);

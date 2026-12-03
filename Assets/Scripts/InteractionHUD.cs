@@ -11,7 +11,9 @@ public class InteractionHUD : MonoBehaviour
 {
     Interactor interactor;
     Inventory inventory;
-    GUIStyle text, title, body, centered;
+    GUIStyle text, title, body, centered, prompt;
+    [Tooltip("Interact prompt size as a fraction of screen height (0.035 = about 38 px at 1080p).")]
+    [SerializeField] float promptSize = 0.035f;
 
     void Awake()
     {
@@ -43,15 +45,32 @@ public class InteractionHUD : MonoBehaviour
             return;
         }
 
-        // Interact prompt
-        if (!string.IsNullOrEmpty(interactor.CurrentPrompt))
-            GUI.Label(new Rect(cx - 250, cy + 30, 500, 28), interactor.CurrentPrompt, centered);
+        // Debug: hold F3 to see what the crosshair is pointing at.
+        if (Input.GetKey(KeyCode.F3))
+            GUI.Label(new Rect(cx - 250, cy + 90, 500, 28), "Looking at: " + (string.IsNullOrEmpty(interactor.LookingAt) ? "nothing" : interactor.LookingAt), centered);
 
-        // Short message ("Picked up: ...")
+        // Interact prompt and short messages: sized to the screen, with a shadow so they read on any wall.
+        if (prompt == null) prompt = new GUIStyle(centered) { fontStyle = FontStyle.Bold };
+        int ps = Mathf.Max(22, Mathf.RoundToInt(Screen.height * promptSize));
+        prompt.fontSize = ps;
+        float rowH = ps * 1.5f, boxW = Screen.width * 0.8f;
+        if (!string.IsNullOrEmpty(interactor.CurrentPrompt))
+            ShadowLabel(new Rect(cx - boxW / 2f, cy + ps * 1.2f, boxW, rowH), interactor.CurrentPrompt, prompt);
         if (interactor.HasMessage)
-            GUI.Label(new Rect(cx - 250, cy + 60, 500, 28), interactor.Message, centered);
+            ShadowLabel(new Rect(cx - boxW / 2f, cy + ps * 1.2f + rowH, boxW, rowH), interactor.Message, prompt);
 
         // The inventory is now drawn by GameHUD (weapon slot, bottom right).
+    }
+
+    static void ShadowLabel(Rect r, string t, GUIStyle style)
+    {
+        Color old = GUI.color;
+        GUI.color = new Color(0f, 0f, 0f, 0.85f);
+        float o = Mathf.Max(1.5f, style.fontSize * 0.07f);
+        GUI.Label(new Rect(r.x + o, r.y + o, r.width, r.height), t, style);
+        GUI.Label(new Rect(r.x - o, r.y + o, r.width, r.height), t, style);
+        GUI.color = old;
+        GUI.Label(r, t, style);
     }
 
     void DrawInventory()
@@ -85,11 +104,17 @@ public class InteractionHUD : MonoBehaviour
 
     void DrawInspectPanel(float cx, float cy)
     {
-        Rect panel = new Rect(cx - 280, cy - 180, 560, 360);
+        float u = Mathf.Max(0.8f, Screen.height / 1080f);
+        title.fontSize = Mathf.RoundToInt(40f * u);
+        body.fontSize = Mathf.RoundToInt(30f * u);
+        centered.fontSize = Mathf.RoundToInt(24f * u);
+        float w = Mathf.Min(Screen.width * 0.8f, 1100f * u), h = Mathf.Min(Screen.height * 0.8f, 720f * u);
+        Rect panel = new Rect(cx - w / 2f, cy - h / 2f, w, h);
         UIStyle.Panel(panel);
 
-        GUI.Label(new Rect(panel.x + 20, panel.y + 15, panel.width - 40, 36), interactor.InspectTitle, title);
-        GUI.Label(new Rect(panel.x + 25, panel.y + 65, panel.width - 50, panel.height - 110), interactor.InspectBody, body);
-        GUI.Label(new Rect(panel.x, panel.yMax - 35, panel.width, 28), "[Q] or [E] to close", centered);
+        float pad = 36f * u;
+        GUI.Label(new Rect(panel.x + pad, panel.y + 24f * u, panel.width - pad * 2f, 64f * u), interactor.InspectTitle, title);
+        GUI.Label(new Rect(panel.x + pad, panel.y + 110f * u, panel.width - pad * 2f, panel.height - 190f * u), interactor.InspectBody, body);
+        GUI.Label(new Rect(panel.x, panel.yMax - 64f * u, panel.width, 48f * u), "[Q] or [E] to close", centered);
     }
 }
